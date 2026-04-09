@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 195 20% 97%;
+    --foreground: 210 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 12%;
+
+    --primary: 174 55% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 18% 93%;
+    --secondary-foreground: 210 30% 12%;
+
+    --muted: 200 15% 94%;
+    --muted-foreground: 210 10% 46%;
+
+    --accent: 174 35% 92%;
+    --accent-foreground: 174 55% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 89%;
+    --input: 210 18% 89%;
+    --ring: 174 55% 32%;
+
+    --radius: 0.625rem;
+
+    /* Risk system colors */
+    --risk-low: 152 60% 40%;
+    --risk-low-foreground: 0 0% 100%;
+    --risk-low-bg: 152 50% 94%;
+    --risk-moderate: 38 92% 50%;
+    --risk-moderate-foreground: 0 0% 100%;
+    --risk-moderate-bg: 38 80% 94%;
+    --risk-high: 0 72% 51%;
+    --risk-high-foreground: 0 0% 100%;
+    --risk-high-bg: 0 60% 95%;
+
+    /* Wellness section colors */
+    --wellness-activity: 174 40% 94%;
+    --wellness-activity-accent: 174 55% 32%;
+    --wellness-diet: 42 60% 94%;
+    --wellness-diet-accent: 38 70% 42%;
+    --wellness-check: 152 45% 93%;
+    --wellness-check-accent: 152 60% 35%;
+    --wellness-warn: 30 80% 94%;
+    --wellness-warn-accent: 25 70% 45%;
+
+    /* Chart colors */
+    --chart-1: 174 55% 32%;
+    --chart-2: 152 60% 40%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 210 60% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 174 55% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 35% 92%;
+    --sidebar-accent-foreground: 174 55% 25%;
+    --sidebar-border: 210 18% 89%;
+    --sidebar-ring: 174 55% 32%;
+  }
+
+  .dark {
+    --background: 215 25% 8%;
+    --foreground: 210 20% 93%;
+
+    --card: 215 25% 11%;
+    --card-foreground: 210 20% 93%;
+
+    --popover: 215 25% 11%;
+    --popover-foreground: 210 20% 93%;
+
+    --primary: 174 55% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 20% 93%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 210 12% 60%;
+
+    --accent: 174 30% 18%;
+    --accent-foreground: 174 55% 70%;
+
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 174 55% 42%;
+
+    --risk-low: 152 55% 45%;
+    --risk-low-foreground: 0 0% 100%;
+    --risk-low-bg: 152 30% 15%;
+    --risk-moderate: 38 85% 55%;
+    --risk-moderate-foreground: 0 0% 100%;
+    --risk-moderate-bg: 38 40% 15%;
+    --risk-high: 0 65% 55%;
+    --risk-high-foreground: 0 0% 100%;
+    --risk-high-bg: 0 30% 15%;
+
+    /* Wellness section colors (dark) */
+    --wellness-activity: 174 30% 14%;
+    --wellness-activity-accent: 174 55% 55%;
+    --wellness-diet: 42 30% 14%;
+    --wellness-diet-accent: 38 70% 55%;
+    --wellness-check: 152 25% 14%;
+    --wellness-check-accent: 152 55% 50%;
+    --wellness-warn: 30 30% 14%;
+    --wellness-warn-accent: 25 65% 55%;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 210 20% 93%;
+    --sidebar-primary: 174 55% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 30% 18%;
+    --sidebar-accent-foreground: 174 55% 70%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 174 55% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .risk-gradient-low {
+    background: linear-gradient(135deg, hsl(var(--risk-low)) 0%, hsl(152 60% 50%) 100%);
+  }
+  .risk-gradient-moderate {
+    background: linear-gradient(135deg, hsl(var(--risk-moderate)) 0%, hsl(45 92% 55%) 100%);
+  }
+  .risk-gradient-high {
+    background: linear-gradient(135deg, hsl(var(--risk-high)) 0%, hsl(15 72% 55%) 100%);
+  }
+}
+
+@keyframes pulse-alert {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-alert {
+  animation: pulse-alert 2s ease-in-out infinite;
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
